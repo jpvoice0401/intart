@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -73 211 156">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -73 252 182">
   <g stroke="#292820" stroke-linecap="round" stroke-linejoin="round">
     <!-- Palm and curled fingers behind the barrel. The nib is at (0, 0). -->
     <path fill="#f3eee2" stroke-width="1.8" d="M201 78c-15-5-29-10-44-21-11-8-21-12-35-13-16-1-29-6-41-14L62 17c-5-3-8-8-6-12-10 1-16-4-16-10 0-6 5-12 11-17l17-13c9-7 18-12 28-13 14-1 22 4 34 10l25 14c11 5 17 10 24 19l25 27"/>
+    <path fill="#dfd9ca" stroke-width="1.8" d="M201 20q9 4 21 11l12 11q4 4 1 10l-21 43q-2 5-7 2l-24-14-6-7q17-22 24-56Z"/>
+    <path fill="none" stroke-width="1.1" d="M208 26q-8 29-24 51m5 5 9 5m23-46 7 5"/>
     <path fill="#e8e1d2" stroke-width="1.4" d="M49-10c7-3 14-2 21 2l29 16c6 4 10 8 8 12-3 5-9 3-16 0L65 9c-6-2-12-2-17-6-5-3-6-9 1-13Z"/>
     <path fill="none" stroke-width="1.35" d="M57 6c4 0 8 2 13 5l19 13c5 3 10 5 14 4m-35-9c4 7 13 13 23 16m24-3c8 6 15 8 23 9m-14-8c9 2 14 5 20 9"/>
     <!-- Ball, steel cone, translucent barrel and pocket clip. -->

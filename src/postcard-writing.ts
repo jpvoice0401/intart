@@ -11,13 +11,12 @@ function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<st
 const letterSize = 25
 const lineHeight = 38
 const linesPerPage = 5
-const firstLine = 14
 const leftMargin = 16
 type Glyph = { letter: string; x: number; y: number; width: number }
 type Point = { x: number; y: number }
 type Gesture = { duration: number; draw: (fraction: number) => Point }
 
-function pagesFor(message: string, width: number): Glyph[][] {
+function pagesFor(message: string, width: number, firstLine: number): Glyph[][] {
   const pages: Glyph[][] = [[]]
   let x = leftMargin
   let line = 0
@@ -104,12 +103,17 @@ export function setupPostcardWriting() {
   let currentText = ''
   let finished = false
   let returnTo: HTMLElement | null = null
+  let publishing = false
   const finalText = document.createElement('p')
   finalText.className = 'writing-final'
   surface.after(finalText)
 
   function finish() {
     cancelAnimationFrame(frame)
+    if (publishing) {
+      dialog.close('publish')
+      return
+    }
     finished = true
     title.textContent = '완성된 엽서'
     close.textContent = '닫기'
@@ -128,13 +132,15 @@ export function setupPostcardWriting() {
   reduced.addEventListener?.('change', () => { if (dialog.open && reduced.matches) finish() })
   window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); cancelAnimationFrame(frame) })
 
-  function play(message: string, name: string, trigger: HTMLElement | null) {
+  function play(message: string, name: string, trigger: HTMLElement | null, beforePublish = false) {
     if (dialog.open || typeof dialog.showModal !== 'function') return
     currentText = message
     returnTo = trigger
+    publishing = beforePublish
+    dialog.returnValue = ''
     finished = false
     title.textContent = '엽서를 쓰는 중'
-    close.textContent = '건너뛰기'
+    close.textContent = beforePublish ? '건너뛰고 붙이기' : '건너뛰기'
     dialog.querySelector<HTMLElement>('.writing-sender')!.textContent = `보낸 이  ·  ${name}`
     dialog.querySelector<HTMLElement>('#writing-transcript')!.textContent = message
     finalText.hidden = true
@@ -144,9 +150,13 @@ export function setupPostcardWriting() {
     if (reduced.matches) { finish(); return }
 
     const width = Math.max(240, Math.round(surface.getBoundingClientRect().width))
-    const pages = pagesFor(message, width)
+    // Reserve the rotated silhouette around the nib, including wrist and sleeve.
+    const handScale = Math.min(.72, width / 740)
+    const firstLine = Math.ceil(82 * handScale) + 14
+    const rightMargin = Math.ceil(252 * handScale)
+    const pages = pagesFor(message, width - rightMargin, firstLine)
     const speed = Math.max(.20, Math.min(1.15, 75 / Math.max(1, message.length)))
-    const height = firstLine + linesPerPage * lineHeight + 7
+    const height = firstLine + linesPerPage * lineHeight + Math.ceil(118 * handScale)
     surface.setAttribute('viewBox', `0 0 ${width} ${height}`)
     const rules = svg('g', { stroke: '#b9ad98', opacity: .5, 'stroke-width': .7 })
     for (let row = 0; row < linesPerPage; row++) {
@@ -154,7 +164,7 @@ export function setupPostcardWriting() {
       rules.append(svg('line', { x1: leftMargin, x2: width - leftMargin, y1: y, y2: y }))
     }
     const ink = svg('g', { fill: 'none', stroke: '#292e36', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
-    const hand = svg('image', { href: handUrl, x: -3.2, y: -58.4, width: 168.8, height: 124.8 })
+    const hand = svg('image', { href: handUrl, x: -4 * handScale, y: -73 * handScale, width: 252 * handScale, height: 182 * handScale })
     surface.replaceChildren(rules, ink, hand)
     let pen: Point = { x: leftMargin + 8, y: firstLine - 6 }
     function position(point: Point) {
@@ -197,7 +207,7 @@ export function setupPostcardWriting() {
       }
       if (next.done) {
         // Keep the actual pen strokes visible on a single-page finished card.
-        if (pages.length > 1) finish()
+        if (publishing || pages.length > 1) finish()
         else {
           hand.remove()
           title.textContent = '완성된 엽서'
@@ -213,14 +223,17 @@ export function setupPostcardWriting() {
   }
 
   const board = document.querySelector<HTMLElement>('#guestbook-notes')!
-  board.addEventListener('postcard:saved', event => {
-    if (reduced.matches) return
-    const { name, message, id } = (event as CustomEvent<{ name: string; message: string; id: string }>).detail
-    play(message, name, board.querySelector(`[data-id="${id}"] .postcard-replay`))
-  })
   board.addEventListener('click', event => {
     const button = (event.target as Element).closest<HTMLButtonElement>('.postcard-replay')
     const card = button?.closest('article')
     if (button && card) play(card.querySelector('p')!.textContent!, card.querySelector('strong')!.textContent!, button)
   })
+  return async ({ name, message }: { name: string; message: string }) => {
+    if (reduced.matches || typeof dialog.showModal !== 'function') return true
+    if (dialog.open) return false
+    play(message, name, null, true)
+    return new Promise<boolean>(resolve => {
+      dialog.addEventListener('close', () => resolve(dialog.returnValue === 'publish'), { once: true })
+    })
+  }
 }

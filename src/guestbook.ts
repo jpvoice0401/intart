@@ -77,6 +77,10 @@ let refreshQueued = false
 let disposed = false
 let saving = false
 let pendingDraft: (GuestbookDraft & { id: string }) | undefined
+let presentDraft: ((draft: GuestbookDraft) => Promise<boolean>) | undefined
+export function beforeGuestbookSave(present: (draft: GuestbookDraft) => Promise<boolean>) {
+  presentDraft = present
+}
 
 function status(element: HTMLElement, message: string, error = false) {
   element.textContent = message
@@ -208,8 +212,17 @@ if (!validConfiguration(url, key)) {
     messageInput.readOnly = true
     submit.textContent = '붙이는 중…'
     form.setAttribute('aria-busy', 'true')
-    status(formStatus, '한마디를 저장하고 있어요…')
     try {
+      if (presentDraft) {
+        submit.textContent = '엽서를 쓰는 중…'
+        status(formStatus, '손글씨를 다 쓰면 엽서를 붙여요.')
+        if (!await presentDraft(draft) || disposed) {
+          status(formStatus, '엽서를 게시하지 않았어요. 내용을 이어서 쓸 수 있어요.')
+          return
+        }
+      }
+      submit.textContent = '붙이는 중…'
+      status(formStatus, '한마디를 저장하고 있어요…')
       const entry = await saveEntry(client, pendingDraft.id, draft)
       if (disposed) return
       render([entry], true)
@@ -219,7 +232,6 @@ if (!validConfiguration(url, key)) {
       status(formStatus, replayTemplate ? '엽서를 남겼어요. 마음을 나눠줘서 고마워요!' : '포스트잇을 붙였어요. 마음을 나눠줘서 고마워요!')
       // Scroll only this visitor's own new card into view; other arrivals never move the page.
       notes.querySelector<HTMLElement>(`[data-id="${entry.id}"]`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' })
-      if (replayTemplate) notes.dispatchEvent(new CustomEvent('postcard:saved', { detail: entry }))
     } catch {
       status(formStatus, '저장 결과를 확인하지 못했어요. 입력은 그대로 두었으니 연결 확인 후 다시 작성하기를 눌러 주세요.', true)
     } finally {

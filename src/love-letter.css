@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'Letter Script';
+  src: url('/fonts/love-letter/Allura-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Letter Hangul';
+  src: url('/fonts/postcard/NanumPenScript-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+.love-letter {
+  --letter-pen: 'Letter Script', 'Letter Hangul', cursive;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 105px 16px max(32px, env(safe-area-inset-bottom));
+  color-scheme: light;
+  color: #29231f;
+  background: radial-gradient(ellipse at 47% 18%, #d9d3c8, #b7b1a4);
+}
+.love-editor { width: min(100%, 558px); margin: 0 auto; }
+.love-paper {
+  position: relative;
+  isolation: isolate;
+  padding: 8% 7% 16%;
+  min-height: min(72vh, 730px);
+  border-radius: 6px 10px 8px 3px / 12px 6px 14px 4px;
+  background:
+    radial-gradient(ellipse at 12% 16%, #b5a88018, transparent 34%),
+    radial-gradient(ellipse at 83% 71%, #fffdf6, transparent 60%), #f7f4ea;
+  box-shadow: inset 0 0 13px #7a6a4b25, 1px 2px 0 #ede6d9, 3px 9px 25px #362a222b;
+}
+.love-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: .21;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23aa9780' filter='url(%23grain)' opacity='.6' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+.love-paper h1 {
+  margin: 0;
+  text-align: center;
+  color: #4b4239;
+  font: 400 17px/1.3 Georgia, 'Times New Roman', serif;
+  letter-spacing: .035em;
+}
+.love-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 4%;
+  margin-top: clamp(48px, 10vh, 102px);
+  align-items: start;
+}
+.love-salutation {
+  margin: 0 0 .22em;
+  padding-left: 7%;
+  font: 400 clamp(35px, 7vw, 59px)/1.05 var(--letter-pen);
+  transform: rotate(-4deg);
+}
+.love-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  margin-left: 3%;
+  padding: 4px 4px 11px;
+  background: #e7e2d9;
+  box-shadow: -2px 3px 5px #382e2240;
+  transform: rotate(-2deg);
+}
+.love-photo::after {
+  content: '';
+  position: absolute;
+  left: -11%;
+  top: 3%;
+  width: 40%;
+  height: 8%;
+  background: repeating-linear-gradient(92deg,#bda2510e 0 2px,transparent 2px 3px), #cdb661aa;
+  transform: rotate(-36deg);
+  clip-path: polygon(1% 3%,99% 0,98% 18%,100% 30%,98% 51%,100% 80%,99% 100%,0 97%,2% 77%,0 55%,2% 31%);
+}
+.love-photo :is(video,canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #d3cec3;
+  filter: grayscale(1) contrast(.93) sepia(.12);
+  transform: scaleX(-1);
+}
+.love-letter [hidden] { display: none !important; }
+.love-letter textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 3px;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--letter-pen);
+}
+.love-letter textarea:focus-visible,
+.love-letter button:focus-visible { outline: 2px solid #803326; }
+.love-signature {
+  display: block;
+  position: relative;
+  margin-top: -.62em;
+  margin-left: -3%;
+  transform: rotate(-4deg);
+  font-size: clamp(40px, 8vw, 68px);
+}
+.love-signature textarea {
+  color: #a12f28;
+  font-size: inherit;
+  line-height: 1.14;
+  text-shadow: .3px .4px #82251b33;
+}
+.love-body { display: block; padding-top: clamp(66px, 16vw, 110px); }
+.love-body textarea {
+  color: #272420;
+  font-size: clamp(24px, 4.8vw, 34px);
+  line-height: 1.22;
+  transform: rotate(-2deg);
+}
+.love-letter textarea::placeholder { color: currentColor; opacity: .7; }
+.love-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 19px 0 0; }
+.love-controls button {
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 1px solid #63594b;
+  border-radius: 99px;
+  background: #f5f1e7;
+  color: #3b3329;
+  font-size: 13px;
+  cursor: pointer;
+}
+.love-controls .love-shutter { background: #453b32; color: #fffbef; }
+.love-controls button:disabled { opacity: .58; cursor: default; }
+.love-status { flex: 0 0 100%; margin: 0; text-align: center; font-size: 12px; line-height: 1.6; }
+@media (max-width: 799px) {
+  .love-letter { padding: 80px 12px 25px; }
+  .love-paper { padding-inline: 6%; }
+}

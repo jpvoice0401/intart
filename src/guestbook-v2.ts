@@ -1,5 +1,5 @@
-import './guestbook'
+import { beforeGuestbookSave } from './guestbook'
 import './guestbook-v2.css'
 import { setupPostcardWriting } from './postcard-writing'
 
-setupPostcardWriting()
+beforeGuestbookSave(setupPostcardWriting())
