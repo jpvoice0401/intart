@@ -64,12 +64,13 @@
 .guestbook-v2 .guestbook-intro h1::after {
   content: '';
   position: absolute;
-  left: 98%;
-  bottom: -49%;
+  left: 100%;
+  top: 100%;
   width: .99em;
-  height: .73em;
+  aspect-ratio: 3 / 2;
+  transform: translate(-4.82%, -83.4%);
   font-size: clamp(90px, 14vw, 182px);
-  background: url('./assets/postcard/ballpoint-hand.svg') left center / contain no-repeat;
+  background: url('./assets/postcard/writing-hand.png') center / contain no-repeat;
   pointer-events: none;
 }
 .guestbook-v2 .guestbook-intro h1 span { color: var(--red); }

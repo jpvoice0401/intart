@@ -1,4 +1,4 @@
-import handUrl from './assets/postcard/ballpoint-hand.svg'
+import handUrl from './assets/postcard/writing-hand.png'
 import { letterStrokes } from './postcard-glyphs'
 
 const svgNamespace = 'http://www.w3.org/2000/svg'
@@ -150,13 +150,16 @@ export function setupPostcardWriting() {
     if (reduced.matches) { finish(); return }
 
     const width = Math.max(240, Math.round(surface.getBoundingClientRect().width))
-    // Reserve the rotated silhouette around the nib, including wrist and sleeve.
-    const handScale = Math.min(.72, width / 740)
-    const firstLine = Math.ceil(82 * handScale) + 14
-    const rightMargin = Math.ceil(252 * handScale)
+    // Pixel coordinates in the transparent illustration. The ball is the pivot.
+    const handWidth = 768, handHeight = 512
+    const nibX = 37, nibY = 427
+    const handScale = Math.min(.25, width / 2100)
+    const tiltPadding = Math.ceil(handWidth * handScale * Math.sin(2 * Math.PI / 180))
+    const firstLine = Math.ceil(nibY * handScale) + tiltPadding + 14
+    const rightMargin = Math.ceil((handWidth - nibX) * handScale) + tiltPadding
     const pages = pagesFor(message, width - rightMargin, firstLine)
     const speed = Math.max(.20, Math.min(1.15, 75 / Math.max(1, message.length)))
-    const height = firstLine + linesPerPage * lineHeight + Math.ceil(118 * handScale)
+    const height = firstLine + linesPerPage * lineHeight + Math.ceil((handHeight - nibY) * handScale) + tiltPadding
     surface.setAttribute('viewBox', `0 0 ${width} ${height}`)
     const rules = svg('g', { stroke: '#b9ad98', opacity: .5, 'stroke-width': .7 })
     for (let row = 0; row < linesPerPage; row++) {
@@ -164,7 +167,7 @@ export function setupPostcardWriting() {
       rules.append(svg('line', { x1: leftMargin, x2: width - leftMargin, y1: y, y2: y }))
     }
     const ink = svg('g', { fill: 'none', stroke: '#292e36', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
-    const hand = svg('image', { href: handUrl, x: -4 * handScale, y: -73 * handScale, width: 252 * handScale, height: 182 * handScale })
+    const hand = svg('image', { href: handUrl, x: -nibX * handScale, y: -nibY * handScale, width: handWidth * handScale, height: handHeight * handScale })
     surface.replaceChildren(rules, ink, hand)
     let pen: Point = { x: leftMargin + 8, y: firstLine - 6 }
     function position(point: Point) {
