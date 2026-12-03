@@ -17,7 +17,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <div class="guestbook-layout">
         <aside class="guestbook-compose">
           <form id="guestbook-form">
-            <p class="guestbook-form-kicker">LEAVE A NOTE <span aria-hidden="true">↘</span></p>
+            <p class="guestbook-form-kicker">LEAVE A NOTE</p>
             <h2>방명록 쓰기</h2>
             <label for="guestbook-name">이름</label>
             <input id="guestbook-name" name="name" type="text" required maxlength="40" autocomplete="nickname" placeholder="어떤 이름으로 남길까요?" aria-describedby="guestbook-name-hint" />
@@ -25,7 +25,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             <div class="guestbook-message-label"><label for="guestbook-message">하고 싶은 말</label><span id="guestbook-counter">0 / 500</span></div>
             <textarea id="guestbook-message" name="message" required maxlength="500" rows="7" placeholder="오늘의 마음을 자유롭게 적어 주세요." aria-describedby="guestbook-counter guestbook-public-hint"></textarea>
             <p id="guestbook-public-hint" class="guestbook-form-hint">이름과 글은 모두에게 공개돼요.</p>
-            <button class="guestbook-submit" type="submit" disabled>작성하기 <span aria-hidden="true">↗</span></button>
+            <button class="guestbook-submit" type="submit" disabled>작성하기</button>
             <p id="guestbook-form-status" class="guestbook-status" role="status" aria-live="polite"></p>
           </form>
         </aside>
@@ -213,7 +213,7 @@ if (!validConfiguration(url, key)) {
     } finally {
       saving = false
       submit.disabled = false
-      submit.textContent = '작성하기 ↗'
+      submit.textContent = '작성하기'
       nameInput.readOnly = false
       messageInput.readOnly = false
       form.removeAttribute('aria-busy')
