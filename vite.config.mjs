@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import sixflagsPlugin from './server/sixflags-plugin.mjs'
 import compressedAssets from './server/compressed-assets.mjs'
 
@@ -18,7 +19,13 @@ export default defineConfig(({ command, isPreview }) => ({
   // Pages supplies /intart/ in CI; local development keeps the root URL.
   base: process.env.VITE_BASE_PATH || '/',
   plugins: [sixflagsPlugin(), compressedAssets()],
-  build: { target: ['chrome80','edge80','firefox78','safari15'], cssTarget: 'safari15', minify: true },
+  build: {
+    target: ['chrome80','edge80','firefox78','safari15'], cssTarget: 'safari15', minify: true,
+    rolldownOptions: { input: {
+      main: fileURLToPath(new URL('./index.html', import.meta.url)),
+      guestbook: fileURLToPath(new URL('./guestbook.html', import.meta.url)),
+    } },
+  },
   worker: { format: 'es' },
   // MediaPipe ships a self-contained ESM bundle. Serve it directly so on-demand
   // camera startup cannot reference a stale Vite dependency-cache URL.

@@ -6,12 +6,16 @@
 .lab-shell .experiment-tab svg { display:block;flex-shrink:0;width:20px;height:20px; }
 .lab-shell .lab-note { flex:0 0 auto;white-space:nowrap; }
 .experiment-menu-toggle { display:none; }
+.lab-guestbook-link { display:inline-flex;flex:0 0 auto;align-items:center;gap:12px;min-height:44px;padding:10px 18px;border:1px solid #e8dc9755;border-radius:24px;background:#202720f5;color:#f2e9b5;font-size:12px;text-decoration:none;pointer-events:auto;white-space:nowrap; }
+.lab-guestbook-link:hover { background:#343c2c; }
+.lab-guestbook-link:focus-visible { outline:2px solid #e8dc97;outline-offset:3px; }
 .experiment-loading { position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:12px;background:#182a36;color:#dce5e5; }
 .experiment-loading button { padding:8px 12px;border:1px solid #dce5e560;border-radius:6px;background:transparent;cursor:pointer; }
 @media(max-width:1700px) { .lab-shell .lab-note { display:none; } }
 @media(max-width:1300px) { .lab-shell .lab-brand { display:none; } }
 @media(max-width:799px) {
   .lab-shell .lab-header { left:12px;right:12px;top:14px;gap:0; }
+  .lab-shell .lab-guestbook-link { margin-left:8px;padding-inline:14px; }
   .lab-shell .experiment-menu-toggle { display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:10px 16px;border:1px solid #cbd1ed40;border-radius:24px;background:#252e32f5;color:#f1e5d5;pointer-events:auto;cursor:pointer;text-align:left; }
   .experiment-current-label { display:flex;align-items:center; }
   .experiment-current-label svg { width:22px;height:22px; }

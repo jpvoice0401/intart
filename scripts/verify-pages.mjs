@@ -34,6 +34,8 @@ function checkUrl(url, from) {
 
 const html = await readFile(resolve(output, 'index.html'), 'utf8')
 assert.ok(html.includes(`${base}assets/`), `index.html must use the configured base ${base}`)
+const guestbook = await readFile(resolve(output, 'guestbook.html'), 'utf8')
+assert.ok(guestbook.includes(`${base}assets/`), 'Guestbook must be built with the Pages base path')
 let totalBytes = 0
 for (const file of files) {
   const info = await stat(file)
