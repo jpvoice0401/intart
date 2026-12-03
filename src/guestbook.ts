@@ -58,6 +58,13 @@ const connection = get('guestbook-connection')
 const refresh = get<HTMLButtonElement>('guestbook-refresh')
 const more = get<HTMLButtonElement>('guestbook-more')
 const notes = get('guestbook-notes')
+const replayTemplate = document.querySelector<HTMLTemplateElement>('#guestbook-replay')
+if (replayTemplate) {
+  form.querySelector('h2')!.textContent = '엽서 쓰기'
+  get('guestbook-board-title').firstChild!.textContent = '도착한 엽서 '
+  notes.setAttribute('aria-label', '방명록 엽서')
+  get('guestbook-empty').querySelector('h3')!.textContent = '첫 번째 엽서를 기다리고 있어요.'
+}
 const empty = get('guestbook-empty')
 const events = new AbortController()
 const dateFormat = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -98,6 +105,7 @@ function render(incoming: GuestbookEntry[], animate = false) {
     time.dateTime = entry.created_at
     time.textContent = dateFormat.format(new Date(entry.created_at))
     footer.append(author, time)
+    if (replayTemplate) footer.append(replayTemplate.content.cloneNode(true))
     card.append(text, footer)
     existing.set(entry.id, card)
   }
@@ -163,13 +171,13 @@ if (!validConfiguration(url, key)) {
 
   function subscribe() {
     if (channel || disposed) return
-    status(connection, '새로운 포스트잇을 기다리고 있어요…')
+    status(connection, replayTemplate ? '새 엽서를 기다리고 있어요…' : '새로운 포스트잇을 기다리고 있어요…')
     const current = client.channel('guestbook-wall')
     channel = current
     current.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'guestbook_entries' }, payload => {
       if (disposed || channel !== current || !isEntry(payload.new)) return
       render([payload.new], true)
-      status(connection, '새로운 포스트잇이 도착했어요. 실시간 연결 중')
+      status(connection, replayTemplate ? '새 엽서가 도착했어요. 실시간 연결 중' : '새로운 포스트잇이 도착했어요. 실시간 연결 중')
     }).subscribe(state => {
       if (disposed || channel !== current) return
       live = state === 'SUBSCRIBED'
@@ -208,9 +216,10 @@ if (!validConfiguration(url, key)) {
       pendingDraft = undefined
       messageInput.value = ''
       get('guestbook-counter').textContent = '0 / 500'
-      status(formStatus, '포스트잇을 붙였어요. 마음을 나눠줘서 고마워요!')
+      status(formStatus, replayTemplate ? '엽서를 남겼어요. 마음을 나눠줘서 고마워요!' : '포스트잇을 붙였어요. 마음을 나눠줘서 고마워요!')
       // Scroll only this visitor's own new card into view; other arrivals never move the page.
       notes.querySelector<HTMLElement>(`[data-id="${entry.id}"]`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' })
+      if (replayTemplate) notes.dispatchEvent(new CustomEvent('postcard:saved', { detail: entry }))
     } catch {
       status(formStatus, '저장 결과를 확인하지 못했어요. 입력은 그대로 두었으니 연결 확인 후 다시 작성하기를 눌러 주세요.', true)
     } finally {

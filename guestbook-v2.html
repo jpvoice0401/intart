@@ -10,10 +10,22 @@
   <body class="guestbook-page guestbook-v2">
     <template id="guestbook-intro">
       <div class="guestbook-intro">
-        <h1>방명록<span> 2</span></h1>
+        <h1>손글씨 엽서</h1>
         <div class="postal-mark" aria-hidden="true"><i></i></div>
       </div>
     </template>
+    <template id="guestbook-replay">
+      <button type="button" class="postcard-replay">손글씨 다시 보기</button>
+    </template>
+    <dialog id="postcard-writing" aria-labelledby="writing-title" aria-describedby="writing-transcript">
+      <header><h2 id="writing-title">엽서를 쓰는 중</h2><button type="button" class="writing-close">건너뛰기</button></header>
+      <div class="writing-sheet">
+        <div class="writing-margin"><span class="writing-sender"></span><div class="postal-mark" aria-hidden="true"><i></i></div></div>
+        <svg class="writing-stage" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+      </div>
+      <p class="writing-caption" aria-live="off"></p>
+      <p id="writing-transcript" hidden></p>
+    </dialog>
     <div id="app"></div>
     <noscript>방명록을 보려면 브라우저에서 JavaScript를 허용해 주세요.</noscript>
     <script type="module" src="/src/guestbook-v2.ts"></script>

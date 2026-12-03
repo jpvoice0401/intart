@@ -9,6 +9,12 @@
   background: #f3efe5;
 }
 
+@font-face {
+  font-family: 'Postcard Pen';
+  src: url('/fonts/postcard/NanumPenScript-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
 .guestbook-v2 .guestbook-shell {
   color: var(--ink);
   background: radial-gradient(#82745626 .7px, transparent .9px) 0 0 / 5px 5px, #f3efe5;
@@ -48,8 +54,23 @@
 }
 .guestbook-v2 .guestbook-intro h1 {
   color: var(--ink);
-  font: 700 clamp(42px, 7vw, 88px)/1.2 Batang, 'AppleMyungjo', serif;
-  letter-spacing: -.07em;
+  position: relative;
+  font: normal clamp(46px, 7.5vw, 96px)/1.2 'Postcard Pen', cursive;
+  letter-spacing: -.035em;
+  padding-bottom: 8px;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0 0 55% 3% / 0 0 5px 2px;
+}
+.guestbook-v2 .guestbook-intro h1::after {
+  content: '';
+  position: absolute;
+  left: 98%;
+  bottom: -49%;
+  width: .99em;
+  height: .73em;
+  font-size: clamp(90px, 14vw, 182px);
+  background: url('./assets/postcard/ballpoint-hand.svg') left center / contain no-repeat;
+  pointer-events: none;
 }
 .guestbook-v2 .guestbook-intro h1 span { color: var(--red); }
 
@@ -174,7 +195,100 @@
 .guestbook-v2 .guestbook-note::after { content: none; }
 .guestbook-v2 .guestbook-note-message {
   padding-right: 29px;
-  font: 16px/1.85 Batang, 'AppleMyungjo', serif;
+  font: 25px/1.38 'Postcard Pen', cursive;
+}
+.guestbook-v2 .guestbook-compose textarea { font-family: 'Postcard Pen', cursive; font-size: 24px; }
+.guestbook-v2 .guestbook-note strong { font: 22px/1.2 'Postcard Pen', cursive; }
+.guestbook-v2 .postcard-replay {
+  align-self: flex-start;
+  margin-top: 5px;
+  min-height: 32px;
+  padding: 2px 0;
+  color: var(--red);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dotted currentColor;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#postcard-writing {
+  width: min(660px, 95vw);
+  max-width: 95vw;
+  max-height: 92vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #afa291;
+  border-radius: 3px;
+  background: #eee8dc;
+  color: #2e322f;
+  box-shadow: 2px 14px 65px #201d2055;
+}
+#postcard-writing::backdrop { background: #24242096; }
+#postcard-writing header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+#postcard-writing h2 {
+  margin: 0;
+  font: 30px/1.2 'Postcard Pen', cursive;
+}
+.writing-close {
+  color: #743126;
+  background: transparent;
+  border: 1px solid #b6a898;
+  border-radius: 3px;
+  padding: 8px 12px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.writing-sheet {
+  border: 1px solid #c9bdab;
+  border-top: 5px solid transparent;
+  background:
+    radial-gradient(#9689761a .7px, transparent .9px) 0 0 / 5px 5px padding-box,
+    linear-gradient(112deg, #fffaf0, #f7f0df) padding-box, var(--stripe) border-box;
+  box-shadow: 1px 3px 5px #47372316;
+}
+.writing-margin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px 0;
+}
+.writing-margin .postal-mark {
+  flex: none;
+  width: 90px;
+  height: 42px;
+  transform: rotate(6deg) scale(.85);
+  transform-origin: right center;
+}
+.writing-sender {
+  overflow-wrap: anywhere;
+  color: #47483f;
+  font: 23px/1.1 'Postcard Pen', cursive;
+}
+.writing-stage { display: block; width: 100%; overflow: hidden; }
+.writing-caption { margin: 9px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
+.writing-caption:empty { display: none; }
+.writing-final {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 18px 16px;
+  min-height: 170px;
+  font: 26px/38px 'Postcard Pen', cursive;
+  background: repeating-linear-gradient(transparent 0 37px, #b9ad9866 37px 38px);
+}
+@media (max-width: 510px) {
+  .guestbook-v2 .guestbook-intro > .postal-mark { visibility: hidden; width: 55px; }
 }
 .guestbook-v2 .guestbook-note footer {
   border-top: 1px dashed var(--rule);
