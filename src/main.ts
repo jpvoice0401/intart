@@ -74,6 +74,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <nav id="experiment-navigation" class="experiment-tabs" role="tablist" aria-label="체험할 실험 선택">${experiments.map(experiment => `<button id="tab-${experiment.id}" class="experiment-tab" type="button" role="tab" data-experiment="${experiment.id}" aria-label="${experiment.label}" title="${experiment.label}" aria-controls="experiment-panel" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${icons[experiment.id]}</svg></button>`).join('')}</nav>
       <span class="lab-note"><i></i> 골라서, 자유롭게 놀아보세요</span>
       <a class="lab-guestbook-link" href="${import.meta.env.BASE_URL}guestbook.html">방명록 <span aria-hidden="true">↗</span></a>
+      <a class="lab-guestbook-link" href="${import.meta.env.BASE_URL}guestbook-v2.html">방명록 2</a>
     </header>
     <main id="experiment-panel" class="experiment-panel" role="tabpanel" aria-labelledby="tab-character" tabindex="0"></main>
   </div>`

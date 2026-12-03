@@ -24,6 +24,7 @@ export default defineConfig(({ command, isPreview }) => ({
     rolldownOptions: { input: {
       main: fileURLToPath(new URL('./index.html', import.meta.url)),
       guestbook: fileURLToPath(new URL('./guestbook.html', import.meta.url)),
+      guestbookV2: fileURLToPath(new URL('./guestbook-v2.html', import.meta.url)),
     } },
   },
   worker: { format: 'es' },

@@ -1,0 +1,196 @@
+.guestbook-v2 {
+  color-scheme: light;
+  --paper: #fffaf0;
+  --ink: #23374c;
+  --muted: #58646c;
+  --red: #a33b2c;
+  --rule: #c4beb0;
+  --stripe: repeating-linear-gradient(125deg, #aa4436 0 12px, var(--paper) 12px 24px, #355773 24px 36px, var(--paper) 36px 48px);
+  background: #f3efe5;
+}
+
+.guestbook-v2 .guestbook-shell {
+  color: var(--ink);
+  background: radial-gradient(#82745626 .7px, transparent .9px) 0 0 / 5px 5px, #f3efe5;
+}
+.guestbook-v2 .guestbook-header,
+.guestbook-v2 .guestbook-main {
+  width: min(1180px, 90%);
+  margin-inline: auto;
+}
+.guestbook-v2 .guestbook-header {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.guestbook-v2 .guestbook-brand,
+.guestbook-v2 .guestbook-brand small {
+  color: var(--ink);
+}
+.guestbook-v2 .guestbook-brand > span { color: var(--red); }
+.guestbook-v2 .guestbook-back,
+.guestbook-v2 .guestbook-small-button {
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 3px;
+}
+.guestbook-v2 .guestbook-back:hover,
+.guestbook-v2 .guestbook-small-button:hover { border-color: var(--ink); }
+
+.guestbook-v2 .guestbook-main { padding-top: 0; }
+.guestbook-v2 .guestbook-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(25px, 4vw, 55px) 0;
+  margin-bottom: 28px;
+  border-bottom: 4px double var(--ink);
+}
+.guestbook-v2 .guestbook-intro h1 {
+  color: var(--ink);
+  font: 700 clamp(42px, 7vw, 88px)/1.2 Batang, 'AppleMyungjo', serif;
+  letter-spacing: -.07em;
+}
+.guestbook-v2 .guestbook-intro h1 span { color: var(--red); }
+
+/* The stamp and postmark are decorative ink shapes on the paper. */
+.postal-mark {
+  position: relative;
+  width: 115px;
+  height: 68px;
+  color: #526b77;
+  transform: rotate(7deg);
+}
+.postal-mark i,
+.guestbook-v2 .guestbook-note::before {
+  border: 3px dotted var(--paper);
+  background:
+    radial-gradient(circle at 68% 26%, #eab45a 0 9%, transparent 10%),
+    linear-gradient(145deg, transparent 58%, #456d70 59% 71%, #214c56 72%),
+    linear-gradient(35deg, #669690 44%, #c5d6c3 45%);
+}
+.postal-mark i { position: absolute; inset: 0 0 5px 62px; }
+.postal-mark::before {
+  content: '';
+  position: absolute;
+  inset: 13px auto auto 0;
+  width: 78px;
+  height: 23px;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  z-index: 1;
+}
+.postal-mark::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 35px;
+  width: 40px;
+  height: 40px;
+  border: 4px double currentColor;
+  border-radius: 50%;
+}
+
+.guestbook-v2 .guestbook-compose {
+  background: var(--stripe) 0 0 / 100% 6px no-repeat, var(--paper);
+  padding: 27px 22px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-shadow: 4px 5px 0 #25435310;
+}
+.guestbook-v2 .guestbook-compose h2,
+.guestbook-v2 .guestbook-board h2 {
+  font: 700 23px/1.5 Batang, 'AppleMyungjo', serif;
+}
+.guestbook-v2 .guestbook-compose label { color: var(--ink); }
+.guestbook-v2 .guestbook-compose input,
+.guestbook-v2 .guestbook-compose textarea {
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink);
+  background: #fffdf7;
+  font-size: 16px;
+}
+.guestbook-v2 .guestbook-compose textarea {
+  line-height: 28px;
+  background: repeating-linear-gradient(transparent 0 27px, #c9c3b455 27px 28px) 0 14px, #fffdf7;
+}
+.guestbook-v2 .guestbook-compose input::placeholder,
+.guestbook-v2 .guestbook-compose textarea::placeholder,
+.guestbook-v2 .guestbook-compose input + small,
+.guestbook-v2 #guestbook-counter,
+.guestbook-v2 #guestbook-count,
+.guestbook-v2 .guestbook-form-hint,
+.guestbook-v2 .guestbook-connection,
+.guestbook-v2 .guestbook-status,
+.guestbook-v2 .guestbook-empty,
+.guestbook-v2 .guestbook-footer { color: var(--muted); }
+.guestbook-v2 .guestbook-status.is-error { color: var(--red); }
+.guestbook-v2 .guestbook-submit {
+  justify-content: center;
+  color: #fffaf4;
+  background: var(--red);
+  border-radius: 2px;
+}
+.guestbook-v2 .guestbook-submit:hover { background: #853224; }
+.guestbook-v2 :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.guestbook-v2 .guestbook-form-kicker,
+.guestbook-v2 .guestbook-eyebrow,
+.guestbook-v2 .guestbook-footer span { display: none; }
+.guestbook-v2 .guestbook-board-header,
+.guestbook-v2 .guestbook-empty,
+.guestbook-v2 .guestbook-footer { border-color: var(--rule); }
+.guestbook-v2 .guestbook-empty h3,
+.guestbook-v2 .guestbook-empty > span { color: var(--ink); }
+
+.guestbook-v2 .guestbook-notes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 18px;
+  padding: 21px 0;
+}
+.guestbook-v2 .guestbook-note {
+  min-height: 198px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 1px 3px 5px #36332112;
+  transform: none;
+}
+.guestbook-v2 .guestbook-note::before {
+  inset: 15px 14px auto auto;
+  width: 27px;
+  height: 33px;
+  transform: rotate(4deg);
+  box-shadow: none;
+}
+.guestbook-v2 .guestbook-note-1::before { filter: hue-rotate(30deg); }
+.guestbook-v2 .guestbook-note-2::before { filter: sepia(.7); }
+.guestbook-v2 .guestbook-note-3::before { filter: hue-rotate(-25deg); }
+.guestbook-v2 .guestbook-note-4::before { filter: grayscale(.75); }
+.guestbook-v2 .guestbook-note::after { content: none; }
+.guestbook-v2 .guestbook-note-message {
+  padding-right: 29px;
+  font: 16px/1.85 Batang, 'AppleMyungjo', serif;
+}
+.guestbook-v2 .guestbook-note footer {
+  border-top: 1px dashed var(--rule);
+  color: var(--ink);
+}
+.guestbook-v2 .guestbook-note time { color: var(--muted); }
+.guestbook-v2 .guestbook-note.is-new { animation: postcard-arrival .35s ease-out; }
+@keyframes postcard-arrival {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 700px) {
+  .guestbook-v2 .guestbook-header { padding: 14px 0; }
+  .guestbook-v2 .guestbook-intro { margin-bottom: 20px; }
+  .postal-mark { transform: scale(.8) rotate(7deg); transform-origin: right center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guestbook-v2 .guestbook-note.is-new { animation: none; }
+}

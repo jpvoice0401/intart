@@ -44,6 +44,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </main>
   </div>`
 
+const intro = document.querySelector<HTMLTemplateElement>('#guestbook-intro')
+if (intro) document.querySelector('.guestbook-intro')!.replaceWith(intro.content.cloneNode(true))
+
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const form = get<HTMLFormElement>('guestbook-form')
 const nameInput = get<HTMLInputElement>('guestbook-name')
